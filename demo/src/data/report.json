@@ -1,0 +1,4412 @@
+{
+  "summary": {
+    "total_queries_audited": 12,
+    "avg_metadata_accuracy": 0.6666666666666666,
+    "avg_6site_l1_accuracy": 0.9466256067964188,
+    "overall_l1_composite_quality": 94.08025384306474,
+    "avg_ndcg_l1_before": 0.5666536224268609,
+    "avg_ndcg_l2_after": 0.5995639972911673,
+    "avg_ndcg_text": "0.567 → 0.600",
+    "l1_pass_rate": 0.8333333333333334,
+    "verdict_counts": {
+      "NEEDS COACHING": 2,
+      "EXCEEDS STANDARD": 10
+    },
+    "platforms": {
+      "Store A": {
+        "avg_l1_accuracy": 0.9736824371084846,
+        "avg_ndcg_l1_before": 0.5868433074172129,
+        "avg_ndcg_l2_after": 0.6041998227216351,
+        "avg_ndcg_shift": 0.017356515304422147
+      },
+      "Store B": {
+        "avg_l1_accuracy": 0.9243346295586511,
+        "avg_ndcg_l1_before": 0.5705511846492674,
+        "avg_ndcg_l2_after": 0.6120538703489194,
+        "avg_ndcg_shift": 0.04150268569965211
+      },
+      "Store C": {
+        "avg_l1_accuracy": 0.9251191467622779,
+        "avg_ndcg_l1_before": 0.5307426400717947,
+        "avg_ndcg_l2_after": 0.5837560873300883,
+        "avg_ndcg_shift": 0.05301344725829369
+      },
+      "Store D": {
+        "avg_l1_accuracy": 0.9793445132958677,
+        "avg_ndcg_l1_before": 0.6011813221147495,
+        "avg_ndcg_l2_after": 0.6155600307276278,
+        "avg_ndcg_shift": 0.014378708612878266
+      },
+      "Store E": {
+        "avg_l1_accuracy": 0.941684121980853,
+        "avg_ndcg_l1_before": 0.5617383121810406,
+        "avg_ndcg_l2_after": 0.5927138187011493,
+        "avg_ndcg_shift": 0.03097550652010868
+      },
+      "Store F": {
+        "avg_l1_accuracy": 0.9355887920723784,
+        "avg_ndcg_l1_before": 0.5488649681271008,
+        "avg_ndcg_l2_after": 0.5891003539175835,
+        "avg_ndcg_shift": 0.04023538579048271
+      }
+    }
+  },
+  "queries": {
+    "500100": {
+      "header": {
+        "query_id": "500100",
+        "search_query": "running shoes for men",
+        "l1_auditor": "auditor1@example.com",
+        "audit_date": "03-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "Yes",
+            "l2_gold_standard": "No",
+            "match": 0,
+            "points_earned": 0,
+            "status": "Mismatch — Review"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Product + facets/Attributes",
+            "l2_gold_standard": "Product + facets/Attributes",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "accessories",
+            "l2_gold_standard": "accessories",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "English",
+            "l2_gold_standard": "English",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 0.75,
+          "points_earned": 20,
+          "status": "Metadata Error"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 2.0686215613240666,
+            "dcg_l2": 2.0686215613240666,
+            "ndcg_l1_before": 0.2641736963315927,
+            "ndcg_l2_after": 0.2641736963315927,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 1.894939644978184,
+            "dcg_l2": 2.5258693985496414,
+            "ndcg_l1_before": 0.24199361531296582,
+            "ndcg_l2_after": 0.3225666153448657,
+            "ndcg_shift": 0.0805730000318999,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.7502128360501384
+          },
+          "Store C": {
+            "dcg_l1": 6.060589359650498,
+            "dcg_l2": 6.44744216688504,
+            "ndcg_l1_before": 0.7739686770266508,
+            "ndcg_l2_after": 0.8233717858089015,
+            "ndcg_shift": 0.04940310878225062,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9399990264012803
+          },
+          "Store D": {
+            "dcg_l1": 3.2332783755386014,
+            "dcg_l2": 3.2332783755386014,
+            "ndcg_l1_before": 0.4129064086465019,
+            "ndcg_l2_after": 0.4129064086465019,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store E": {
+            "dcg_l1": 2.4326005147839194,
+            "dcg_l2": 2.4326005147839194,
+            "ndcg_l1_before": 0.310655695417423,
+            "ndcg_l2_after": 0.310655695417423,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store F": {
+            "dcg_l1": 4.750184516161928,
+            "dcg_l2": 5.439725036603284,
+            "ndcg_l1_before": 0.6066231858708779,
+            "ndcg_l2_after": 0.6946810846480755,
+            "ndcg_shift": 0.08805789877719761,
+            "exact_slot_agreement": 0.75,
+            "position_weighted_accuracy": 0.8732398207994858
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 20,
+        "ranking_score": 69.5431460406363,
+        "avg_ndcg_l1_before": 0.4350535464343354,
+        "avg_ndcg_l2_after": 0.47139254769956,
+        "avg_ndcg_shift": 0.0363390012652246,
+        "avg_ndcg_text": "0.435  →  0.471",
+        "avg_l1_accuracy": 0.9272419472084841,
+        "composite_score": 89.5431460406363,
+        "verdict": "NEEDS COACHING",
+        "pain_category": "Search Pain - Attribute Pain",
+        "coaching_notes": "Review relevance grading for lower positions.",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500107": {
+      "header": {
+        "query_id": "500107",
+        "search_query": "cotton kurta set",
+        "l1_auditor": "auditor2@example.com",
+        "audit_date": "04-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "Yes",
+            "l2_gold_standard": "Yes",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Brand + Product",
+            "l2_gold_standard": "Brand + Product",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "footwear",
+            "l2_gold_standard": "footwear",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "English",
+            "l2_gold_standard": "English",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 1.0,
+          "points_earned": 25,
+          "status": "100% PASS"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 3.846339672562454,
+            "dcg_l2": 3.846339672562454,
+            "ndcg_l1_before": 0.4911975141539631,
+            "ndcg_l2_after": 0.4911975141539631,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 5.695391078179581,
+            "dcg_l2": 5.695391078179581,
+            "ndcg_l1_before": 0.7273309634332732,
+            "ndcg_l2_after": 0.7273309634332732,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store C": {
+            "dcg_l1": 2.7914881752750826,
+            "dcg_l2": 2.7914881752750826,
+            "ndcg_l1_before": 0.35648750999981765,
+            "ndcg_l2_after": 0.35648750999981765,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store D": {
+            "dcg_l1": 6.892227911923512,
+            "dcg_l2": 6.892227911923512,
+            "ndcg_l1_before": 0.8801732310511166,
+            "ndcg_l2_after": 0.8801732310511166,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store E": {
+            "dcg_l1": 1.3026018174652083,
+            "dcg_l2": 1.3026018174652083,
+            "ndcg_l1_before": 0.1663490042846588,
+            "ndcg_l2_after": 0.1663490042846588,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store F": {
+            "dcg_l1": 4.040656414580688,
+            "dcg_l2": 4.42750922181523,
+            "ndcg_l1_before": 0.5160127693740685,
+            "ndcg_l2_after": 0.5654158781563191,
+            "ndcg_shift": 0.04940310878225062,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9126251831778374
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 25,
+        "ranking_score": 73.90781478972296,
+        "avg_ndcg_l1_before": 0.5229251653828163,
+        "avg_ndcg_l2_after": 0.5311590168465247,
+        "avg_ndcg_shift": 0.008233851463708364,
+        "avg_ndcg_text": "0.523  →  0.531",
+        "avg_l1_accuracy": 0.9854375305296396,
+        "composite_score": 98.90781478972296,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Search Pain - Attribute Pain",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500114": {
+      "header": {
+        "query_id": "500114",
+        "search_query": "wireless earbuds",
+        "l1_auditor": "auditor3@example.com",
+        "audit_date": "05-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "No",
+            "l2_gold_standard": "No",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Brand + Product",
+            "l2_gold_standard": "Brand + Product",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "apparel",
+            "l2_gold_standard": "apparel",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "English",
+            "l2_gold_standard": "English",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 1.0,
+          "points_earned": 25,
+          "status": "100% PASS"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 3.8304810684669817,
+            "dcg_l2": 3.8304810684669817,
+            "ndcg_l1_before": 0.48917228820597547,
+            "ndcg_l2_after": 0.48917228820597547,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 5.350414013536792,
+            "dcg_l2": 6.5706001541046675,
+            "ndcg_l1_before": 0.6832756040479749,
+            "ndcg_l2_after": 0.8390996991811972,
+            "ndcg_shift": 0.15582409513322223,
+            "exact_slot_agreement": 0.625,
+            "position_weighted_accuracy": 0.814296089862412
+          },
+          "Store C": {
+            "dcg_l1": 3.922959427791637,
+            "dcg_l2": 5.238424304577365,
+            "ndcg_l1_before": 0.5009822540645147,
+            "ndcg_l2_after": 0.6689739377016305,
+            "ndcg_shift": 0.16799168363711575,
+            "exact_slot_agreement": 0.75,
+            "position_weighted_accuracy": 0.7488815719573789
+          },
+          "Store D": {
+            "dcg_l1": 7.210318626022307,
+            "dcg_l2": 7.543651959355641,
+            "ndcg_l1_before": 0.9207950641032909,
+            "ndcg_l2_after": 0.9633634586436797,
+            "ndcg_shift": 0.042568394540388695,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9558127369701973
+          },
+          "Store E": {
+            "dcg_l1": 5.693984568877579,
+            "dcg_l2": 5.693984568877579,
+            "ndcg_l1_before": 0.7271513449045961,
+            "ndcg_l2_after": 0.7271513449045961,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store F": {
+            "dcg_l1": 5.264009891406726,
+            "dcg_l2": 5.264009891406726,
+            "ndcg_l1_before": 0.6722413497657292,
+            "ndcg_l2_after": 0.6722413497657292,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 25,
+        "ranking_score": 68.98737998487485,
+        "avg_ndcg_l1_before": 0.6656029841820136,
+        "avg_ndcg_l2_after": 0.7266670130671348,
+        "avg_ndcg_shift": 0.06106402888512119,
+        "avg_ndcg_text": "0.666  →  0.727",
+        "avg_l1_accuracy": 0.9198317331316647,
+        "composite_score": 93.98737998487485,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Spell Pain - Phonetic",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500121": {
+      "header": {
+        "query_id": "500121",
+        "search_query": "leather wallet brown",
+        "l1_auditor": "auditor4@example.com",
+        "audit_date": "06-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "Yes",
+            "l2_gold_standard": "Yes",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Product + facets/Attributes",
+            "l2_gold_standard": "Product + facets/Attributes",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "footwear",
+            "l2_gold_standard": "footwear",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "Hinglish Queries",
+            "l2_gold_standard": "English",
+            "match": 0,
+            "points_earned": 0,
+            "status": "Mismatch — Review"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 0.75,
+          "points_earned": 20,
+          "status": "Metadata Error"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 4.134356850013329,
+            "dcg_l2": 5.134356850013329,
+            "ndcg_l1_before": 0.527978800686377,
+            "ndcg_l2_after": 0.6556839843075429,
+            "ndcg_shift": 0.12770518362116584,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.805233638951799
+          },
+          "Store B": {
+            "dcg_l1": 2.3770711884305795,
+            "dcg_l2": 2.3770711884305795,
+            "ndcg_l1_before": 0.3035643125991101,
+            "ndcg_l2_after": 0.3035643125991101,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store C": {
+            "dcg_l1": 2.67659156537923,
+            "dcg_l2": 2.67659156537923,
+            "ndcg_l1_before": 0.3418146173356183,
+            "ndcg_l2_after": 0.3418146173356183,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store D": {
+            "dcg_l1": 1.4632461349104386,
+            "dcg_l2": 1.4632461349104386,
+            "ndcg_l1_before": 0.18686411634169878,
+            "ndcg_l2_after": 0.18686411634169878,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store E": {
+            "dcg_l1": 4.246141434859122,
+            "dcg_l2": 4.561606311644851,
+            "ndcg_l1_before": 0.5422542716201247,
+            "ndcg_l2_after": 0.5825407716360748,
+            "ndcg_shift": 0.040286500015949966,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9308434671399828
+          },
+          "Store F": {
+            "dcg_l1": 5.814903527994868,
+            "dcg_l2": 5.814903527994868,
+            "ndcg_l1_before": 0.7425933227819498,
+            "ndcg_l2_after": 0.7425933227819498,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 20,
+        "ranking_score": 71.70096382614726,
+        "avg_ndcg_l1_before": 0.44084490689414646,
+        "avg_ndcg_l2_after": 0.4688435208336658,
+        "avg_ndcg_shift": 0.027998613939519357,
+        "avg_ndcg_text": "0.441  →  0.469",
+        "avg_l1_accuracy": 0.9560128510152969,
+        "composite_score": 91.70096382614726,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Selection Pain - Out of stock",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500128": {
+      "header": {
+        "query_id": "500128",
+        "search_query": "kids rain jacket",
+        "l1_auditor": "auditor1@example.com",
+        "audit_date": "07-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "Yes",
+            "l2_gold_standard": "Yes",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Brand",
+            "l2_gold_standard": "Brand",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "footwear",
+            "l2_gold_standard": "footwear",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "Hinglish Queries",
+            "l2_gold_standard": "Hinglish Queries",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 1.0,
+          "points_earned": 25,
+          "status": "100% PASS"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 5.981257871366644,
+            "dcg_l2": 5.981257871366644,
+            "ndcg_l1_before": 0.7638376347484209,
+            "ndcg_l2_after": 0.7638376347484209,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 2.878118724958433,
+            "dcg_l2": 3.3087952830318264,
+            "ndcg_l1_before": 0.3675506802543324,
+            "ndcg_l2_after": 0.4225503091844268,
+            "ndcg_shift": 0.05499962893009439,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.8698388624155776
+          },
+          "Store C": {
+            "dcg_l1": 5.609332611974828,
+            "dcg_l2": 6.240262365546286,
+            "ndcg_l1_before": 0.7163408512044394,
+            "ndcg_l2_after": 0.7969138512363393,
+            "ndcg_shift": 0.08057300003189993,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.8988937136593895
+          },
+          "Store D": {
+            "dcg_l1": 6.220555848029761,
+            "dcg_l2": 6.220555848029761,
+            "ndcg_l1_before": 0.7943972267983577,
+            "ndcg_l2_after": 0.7943972267983577,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store E": {
+            "dcg_l1": 8.317758540958142,
+            "dcg_l2": 8.317758540958142,
+            "ndcg_l1_before": 1.06222088178958,
+            "ndcg_l2_after": 1.06222088178958,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store F": {
+            "dcg_l1": 2.2914881752750826,
+            "dcg_l2": 2.7221647333484755,
+            "ndcg_l1_before": 0.2926349181892347,
+            "ndcg_l2_after": 0.34763454711932906,
+            "ndcg_shift": 0.05499962893009434,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.8417889436310392
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 25,
+        "ranking_score": 70.13151899632508,
+        "avg_ndcg_l1_before": 0.6661636988307275,
+        "avg_ndcg_l2_after": 0.6979257418127424,
+        "avg_ndcg_shift": 0.031762042982014904,
+        "avg_ndcg_text": "0.666  →  0.698",
+        "avg_l1_accuracy": 0.9350869199510011,
+        "composite_score": 95.13151899632508,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Selection Pain - Category not sold",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500135": {
+      "header": {
+        "query_id": "500135",
+        "search_query": "sadi silk banarasi",
+        "l1_auditor": "auditor2@example.com",
+        "audit_date": "08-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "Yes",
+            "l2_gold_standard": "Yes",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Brand",
+            "l2_gold_standard": "Brand",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "apparel",
+            "l2_gold_standard": "apparel",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "Hinglish Queries",
+            "l2_gold_standard": "Hinglish Queries",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 1.0,
+          "points_earned": 25,
+          "status": "100% PASS"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 6.721462852745935,
+            "dcg_l2": 6.721462852745935,
+            "ndcg_l1_before": 0.8583656478127649,
+            "ndcg_l2_after": 0.8583656478127649,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 6.235116436507522,
+            "dcg_l2": 6.235116436507522,
+            "ndcg_l1_before": 0.7962566894235424,
+            "ndcg_l2_after": 0.7962566894235424,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store C": {
+            "dcg_l1": 3.933531571036666,
+            "dcg_l2": 5.720415316218081,
+            "ndcg_l1_before": 0.5023323715588904,
+            "ndcg_l2_after": 0.7305266883469596,
+            "ndcg_shift": 0.22819431678806917,
+            "exact_slot_agreement": 0.625,
+            "position_weighted_accuracy": 0.6876304173028521
+          },
+          "Store D": {
+            "dcg_l1": 3.551598265287603,
+            "dcg_l2": 3.551598265287603,
+            "ndcg_l1_before": 0.4535575086171674,
+            "ndcg_l2_after": 0.4535575086171674,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store E": {
+            "dcg_l1": 3.9100963684711165,
+            "dcg_l2": 3.9100963684711165,
+            "ndcg_l1_before": 0.4993395747120577,
+            "ndcg_l2_after": 0.4993395747120577,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store F": {
+            "dcg_l1": 5.437605912011003,
+            "dcg_l2": 6.937605912011003,
+            "ndcg_l1_before": 0.6944104614529022,
+            "ndcg_l2_after": 0.885968236884651,
+            "ndcg_shift": 0.1915577754317488,
+            "exact_slot_agreement": 0.75,
+            "position_weighted_accuracy": 0.7837870846190519
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 25,
+        "ranking_score": 68.3927187740238,
+        "avg_ndcg_l1_before": 0.6340437089295542,
+        "avg_ndcg_l2_after": 0.7040023909661905,
+        "avg_ndcg_shift": 0.06995868203663635,
+        "avg_ndcg_text": "0.634  →  0.704",
+        "avg_l1_accuracy": 0.911902916986984,
+        "composite_score": 93.3927187740238,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Selection Pain - Category not sold",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500142": {
+      "header": {
+        "query_id": "500142",
+        "search_query": "gym bag waterproof",
+        "l1_auditor": "auditor3@example.com",
+        "audit_date": "09-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "No",
+            "l2_gold_standard": "No",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Brand",
+            "l2_gold_standard": "Brand",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "accessories",
+            "l2_gold_standard": "accessories",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "Hinglish Queries",
+            "l2_gold_standard": "Hinglish Queries",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 1.0,
+          "points_earned": 25,
+          "status": "100% PASS"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 5.153803607346147,
+            "dcg_l2": 5.153803607346147,
+            "ndcg_l1_before": 0.6581674360235666,
+            "ndcg_l2_after": 0.6581674360235666,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 5.1938986731359735,
+            "dcg_l2": 5.824828426707431,
+            "ndcg_l1_before": 0.6632877837625591,
+            "ndcg_l2_after": 0.7438607837944591,
+            "ndcg_shift": 0.08057300003189993,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.8916826887675213
+          },
+          "Store C": {
+            "dcg_l1": 2.553433578159603,
+            "dcg_l2": 2.553433578159603,
+            "ndcg_l1_before": 0.3260867039633226,
+            "ndcg_l2_after": 0.3260867039633226,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store D": {
+            "dcg_l1": 1.4992981193974597,
+            "dcg_l2": 1.4992981193974597,
+            "ndcg_l1_before": 0.19146814164052123,
+            "ndcg_l2_after": 0.19146814164052123,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store E": {
+            "dcg_l1": 1.4992981193974597,
+            "dcg_l2": 2.445692749754646,
+            "ndcg_l1_before": 0.19146814164052123,
+            "ndcg_l2_after": 0.3123276416883711,
+            "ndcg_shift": 0.12085950004784987,
+            "exact_slot_agreement": 0.75,
+            "position_weighted_accuracy": 0.6130361712638968
+          },
+          "Store F": {
+            "dcg_l1": 4.43867750007543,
+            "dcg_l2": 4.825530307309972,
+            "ndcg_l1_before": 0.5668421251822702,
+            "ndcg_l2_after": 0.6162452339645208,
+            "ndcg_shift": 0.04940310878225062,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9198320635042917
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 25,
+        "ranking_score": 67.80688654419637,
+        "avg_ndcg_l1_before": 0.4328867220354602,
+        "avg_ndcg_l2_after": 0.4746926568457936,
+        "avg_ndcg_shift": 0.0418059348103334,
+        "avg_ndcg_text": "0.433  →  0.475",
+        "avg_l1_accuracy": 0.9040918205892851,
+        "composite_score": 92.80688654419637,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Spell Pain - Phonetic",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500149": {
+      "header": {
+        "query_id": "500149",
+        "search_query": "sneakers white womens",
+        "l1_auditor": "auditor4@example.com",
+        "audit_date": "10-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "Yes",
+            "l2_gold_standard": "Yes",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Product + facets/Attributes",
+            "l2_gold_standard": "Product + facets/Attributes",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "footwear",
+            "l2_gold_standard": "footwear",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "English",
+            "l2_gold_standard": "English",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 1.0,
+          "points_earned": 25,
+          "status": "100% PASS"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 7.845236824826497,
+            "dcg_l2": 7.845236824826497,
+            "ndcg_l1_before": 1.0018774092659999,
+            "ndcg_l2_after": 1.0018774092659999,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 3.23112799127479,
+            "dcg_l2": 4.21826493195427,
+            "ndcg_l1_before": 0.41263179342923584,
+            "ndcg_l2_after": 0.5386942976979447,
+            "ndcg_shift": 0.12606250426870885,
+            "exact_slot_agreement": 0.75,
+            "position_weighted_accuracy": 0.7659850776081645
+          },
+          "Store C": {
+            "dcg_l1": 5.476023298489354,
+            "dcg_l2": 5.476023298489354,
+            "ndcg_l1_before": 0.6993165608473653,
+            "ndcg_l2_after": 0.6993165608473653,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store D": {
+            "dcg_l1": 6.206675836714888,
+            "dcg_l2": 6.59352864394943,
+            "ndcg_l1_before": 0.792624677404728,
+            "ndcg_l2_after": 0.8420277861869786,
+            "ndcg_shift": 0.04940310878225062,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9413284103058325
+          },
+          "Store E": {
+            "dcg_l1": 6.071757637910699,
+            "dcg_l2": 6.405090971244032,
+            "ndcg_l1_before": 0.7753949240526021,
+            "ndcg_l2_after": 0.8179633185929907,
+            "ndcg_shift": 0.04256839454038858,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9479580641664811
+          },
+          "Store F": {
+            "dcg_l1": 3.3254756712398974,
+            "dcg_l2": 3.712328478474439,
+            "ndcg_l1_before": 0.42468048122341084,
+            "ndcg_l2_after": 0.47408359000566147,
+            "ndcg_shift": 0.04940310878225062,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.8957924091368346
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 25,
+        "ranking_score": 69.3882995152164,
+        "avg_ndcg_l1_before": 0.6844209743705569,
+        "avg_ndcg_l2_after": 0.7289938270994901,
+        "avg_ndcg_shift": 0.04457285272893319,
+        "avg_ndcg_text": "0.684  →  0.729",
+        "avg_l1_accuracy": 0.9251773268695521,
+        "composite_score": 94.3882995152164,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Spell Pain - Phonetic",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500156": {
+      "header": {
+        "query_id": "500156",
+        "search_query": "steel water bottle 1l",
+        "l1_auditor": "auditor1@example.com",
+        "audit_date": "11-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "No",
+            "l2_gold_standard": "No",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Brand",
+            "l2_gold_standard": "Brand",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "apparel",
+            "l2_gold_standard": "apparel",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "Hinglish Queries",
+            "l2_gold_standard": "Hinglish Queries",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 1.0,
+          "points_earned": 25,
+          "status": "100% PASS"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 5.032798752487252,
+            "dcg_l2": 5.032798752487252,
+            "ndcg_l1_before": 0.6427144888147589,
+            "ndcg_l2_after": 0.6427144888147589,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 4.974273881358959,
+            "dcg_l2": 4.974273881358959,
+            "ndcg_l1_before": 0.6352405594009153,
+            "ndcg_l2_after": 0.6352405594009153,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store C": {
+            "dcg_l1": 5.325616203051577,
+            "dcg_l2": 5.75629276112497,
+            "ndcg_l1_before": 0.6801087951065576,
+            "ndcg_l2_after": 0.7351084240366521,
+            "ndcg_shift": 0.05499962893009445,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9251816097711428
+          },
+          "Store D": {
+            "dcg_l1": 6.3126672479894514,
+            "dcg_l2": 6.3126672479894514,
+            "ndcg_l1_before": 0.8061603300438126,
+            "ndcg_l2_after": 0.8061603300438126,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store E": {
+            "dcg_l1": 4.835626997505745,
+            "dcg_l2": 4.835626997505745,
+            "ndcg_l1_before": 0.6175346336399381,
+            "ndcg_l2_after": 0.6175346336399381,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store F": {
+            "dcg_l1": 5.235342864060807,
+            "dcg_l2": 5.235342864060807,
+            "ndcg_l1_before": 0.6685804217746457,
+            "ndcg_l2_after": 0.6685804217746457,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 25,
+        "ranking_score": 74.0647701221393,
+        "avg_ndcg_l1_before": 0.6750565381301047,
+        "avg_ndcg_l2_after": 0.6842231429517871,
+        "avg_ndcg_shift": 0.009166604821682411,
+        "avg_ndcg_text": "0.675  →  0.684",
+        "avg_l1_accuracy": 0.9875302682951905,
+        "composite_score": 99.0647701221393,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Spell Pain - Phonetic",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500163": {
+      "header": {
+        "query_id": "500163",
+        "search_query": "formal shirt slim fit",
+        "l1_auditor": "auditor2@example.com",
+        "audit_date": "12-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "No",
+            "l2_gold_standard": "No",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Product + facets/Attributes",
+            "l2_gold_standard": "Product + facets/Attributes",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "footwear",
+            "l2_gold_standard": "footwear",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "English",
+            "l2_gold_standard": "English",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 1.0,
+          "points_earned": 25,
+          "status": "100% PASS"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 1.7023176840202705,
+            "dcg_l2": 1.7023176840202705,
+            "ndcg_l1_before": 0.21739479241936643,
+            "ndcg_l2_after": 0.21739479241936643,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 5.897233309150596,
+            "dcg_l2": 5.897233309150596,
+            "ndcg_l1_before": 0.7531072626019324,
+            "ndcg_l2_after": 0.7531072626019324,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store C": {
+            "dcg_l1": 5.117419449718471,
+            "dcg_l2": 5.117419449718471,
+            "ndcg_l1_before": 0.6535209904928229,
+            "ndcg_l2_after": 0.6535209904928229,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store D": {
+            "dcg_l1": 4.445692749754646,
+            "dcg_l2": 4.445692749754646,
+            "ndcg_l1_before": 0.5677380089307028,
+            "ndcg_l2_after": 0.5677380089307028,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store E": {
+            "dcg_l1": 3.045661811807772,
+            "dcg_l2": 3.045661811807772,
+            "ndcg_l1_before": 0.3889468009248842,
+            "ndcg_l2_after": 0.3889468009248842,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store F": {
+            "dcg_l1": 6.161804549348183,
+            "dcg_l2": 6.161804549348183,
+            "ndcg_l1_before": 0.7868943814122448,
+            "ndcg_l2_after": 0.7868943814122448,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 25,
+        "ranking_score": 75.0,
+        "avg_ndcg_l1_before": 0.5612670394636589,
+        "avg_ndcg_l2_after": 0.5612670394636589,
+        "avg_ndcg_shift": 0.0,
+        "avg_ndcg_text": "0.561  →  0.561",
+        "avg_l1_accuracy": 1.0,
+        "composite_score": 100.0,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Selection Pain - Category not sold",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500170": {
+      "header": {
+        "query_id": "500170",
+        "search_query": "jutti for wedding",
+        "l1_auditor": "auditor3@example.com",
+        "audit_date": "13-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "Yes",
+            "l2_gold_standard": "Yes",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Product + facets/Attributes",
+            "l2_gold_standard": "Brand + Product",
+            "match": 0,
+            "points_earned": 0,
+            "status": "Mismatch — Review"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "footwear",
+            "l2_gold_standard": "footwear",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "Hinglish Queries",
+            "l2_gold_standard": "Hinglish Queries",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 0.75,
+          "points_earned": 17,
+          "status": "Metadata Error"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 1.0,
+              "L2": 1.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 4.245439554256581,
+            "dcg_l2": 4.245439554256581,
+            "ndcg_l1_before": 0.5421646378288972,
+            "ndcg_l2_after": 0.5421646378288972,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store B": {
+            "dcg_l1": 2.6309297535714578,
+            "dcg_l2": 2.6309297535714578,
+            "ndcg_l1_before": 0.3359833672742316,
+            "ndcg_l2_after": 0.3359833672742316,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store C": {
+            "dcg_l1": 3.912722205784183,
+            "dcg_l2": 4.343398763857576,
+            "ndcg_l1_before": 0.49967490774828216,
+            "ndcg_l2_after": 0.5546745366783765,
+            "ndcg_shift": 0.05499962893009434,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9008434220552918
+          },
+          "Store D": {
+            "dcg_l1": 3.7201002448262694,
+            "dcg_l2": 4.351029998397727,
+            "ndcg_l1_before": 0.4750760848546828,
+            "ndcg_l2_after": 0.5556490848865827,
+            "ndcg_shift": 0.08057300003189988,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.8549930122743814
+          },
+          "Store E": {
+            "dcg_l1": 4.4992981193974595,
+            "dcg_l2": 4.814762996183188,
+            "ndcg_l1_before": 0.5745836925040188,
+            "ndcg_l2_after": 0.6148701925199688,
+            "ndcg_shift": 0.040286500015949966,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.9344796665929751
+          },
+          "Store F": {
+            "dcg_l1": 2.7489964478223947,
+            "dcg_l2": 2.7489964478223947,
+            "ndcg_l1_before": 0.3510610961430916,
+            "ndcg_l2_after": 0.3510610961430916,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 17,
+        "ranking_score": 71.1289512615331,
+        "avg_ndcg_l1_before": 0.4630906310588674,
+        "avg_ndcg_l2_after": 0.49240048588852475,
+        "avg_ndcg_shift": 0.029309854829657367,
+        "avg_ndcg_text": "0.463  →  0.492",
+        "avg_l1_accuracy": 0.9483860168204413,
+        "composite_score": 88.1289512615331,
+        "verdict": "NEEDS COACHING",
+        "pain_category": "Spell Pain - Phonetic",
+        "coaching_notes": "Review relevance grading for lower positions.",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    },
+    "500177": {
+      "header": {
+        "query_id": "500177",
+        "search_query": "sunglasses polarized",
+        "l1_auditor": "auditor4@example.com",
+        "audit_date": "14-11-2026"
+      },
+      "part_a_metadata": {
+        "parameters": [
+          {
+            "parameter": "1. Ambiguous?",
+            "weight": 5,
+            "l1_selection": "No",
+            "l2_gold_standard": "No",
+            "match": 1,
+            "points_earned": 5,
+            "status": "Correct"
+          },
+          {
+            "parameter": "2. Query Type",
+            "weight": 8,
+            "l1_selection": "Brand",
+            "l2_gold_standard": "Brand",
+            "match": 1,
+            "points_earned": 8,
+            "status": "Correct"
+          },
+          {
+            "parameter": "3. Master Category",
+            "weight": 7,
+            "l1_selection": "footwear",
+            "l2_gold_standard": "footwear",
+            "match": 1,
+            "points_earned": 7,
+            "status": "Correct"
+          },
+          {
+            "parameter": "4. Language (+ Hinglish Token)",
+            "weight": 5,
+            "l1_selection": "Hinglish Queries",
+            "l2_gold_standard": "English",
+            "match": 0,
+            "points_earned": 0,
+            "status": "Mismatch — Review"
+          }
+        ],
+        "subtotal": {
+          "weight": 25,
+          "match_rate": 0.75,
+          "points_earned": 20,
+          "status": "Metadata Error"
+        }
+      },
+      "part_b_ranking": {
+        "ideal_dcg": 7.830535704537056,
+        "positions": [
+          {
+            "position": 1,
+            "discount_log2": 1.0,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 1.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 2,
+            "discount_log2": 1.584962500721156,
+            "ideal_dcg_max_gain": 3.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 3,
+            "discount_log2": 2.0,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store E": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 4,
+            "discount_log2": 2.321928094887362,
+            "ideal_dcg_max_gain": 2.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store C": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store D": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store E": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store F": {
+              "L1": 3.0,
+              "L2": 3.0
+            }
+          },
+          {
+            "position": 5,
+            "discount_log2": 2.584962500721156,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 2.0,
+              "L2": 2.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 2.0,
+              "L2": 2.0
+            }
+          },
+          {
+            "position": 6,
+            "discount_log2": 2.807354922057604,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 7,
+            "discount_log2": 3.0,
+            "ideal_dcg_max_gain": 1.0,
+            "Store A": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store B": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          },
+          {
+            "position": 8,
+            "discount_log2": 3.169925001442312,
+            "ideal_dcg_max_gain": 0.0,
+            "Store A": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store B": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store C": {
+              "L1": 0.0,
+              "L2": 0.0
+            },
+            "Store D": {
+              "L1": 1.0,
+              "L2": 1.0
+            },
+            "Store E": {
+              "L1": 3.0,
+              "L2": 3.0
+            },
+            "Store F": {
+              "L1": 0.0,
+              "L2": 0.0
+            }
+          }
+        ],
+        "site_metrics": {
+          "Store A": {
+            "dcg_l1": 4.581453360973056,
+            "dcg_l2": 5.212383114544513,
+            "ndcg_l1_before": 0.5850753427148715,
+            "ndcg_l2_after": 0.6656483427467714,
+            "ndcg_shift": 0.08057300003189993,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.8789556063500156
+          },
+          "Store B": {
+            "dcg_l1": 7.254142376861158,
+            "dcg_l2": 7.254142376861158,
+            "ndcg_l1_before": 0.9263915842511347,
+            "ndcg_l2_after": 0.9263915842511347,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store C": {
+            "dcg_l1": 2.4922828697182435,
+            "dcg_l2": 2.4922828697182435,
+            "ndcg_l1_before": 0.3182774415132545,
+            "ndcg_l2_after": 0.3182774415132545,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store D": {
+            "dcg_l1": 5.735202332249128,
+            "dcg_l2": 5.735202332249128,
+            "ndcg_l1_before": 0.7324150669444135,
+            "ndcg_l2_after": 0.7324150669444135,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          },
+          "Store E": {
+            "dcg_l1": 6.929716990246036,
+            "dcg_l2": 7.929716990246036,
+            "ndcg_l1_before": 0.8849607806820828,
+            "ndcg_l2_after": 1.0126659643032487,
+            "ndcg_shift": 0.12770518362116584,
+            "exact_slot_agreement": 0.875,
+            "position_weighted_accuracy": 0.8738920946069006
+          },
+          "Store F": {
+            "dcg_l1": 2.065735288689263,
+            "dcg_l2": 2.065735288689263,
+            "ndcg_l1_before": 0.2638051043547844,
+            "ndcg_l2_after": 0.2638051043547844,
+            "ndcg_shift": 0.0,
+            "exact_slot_agreement": 1.0,
+            "position_weighted_accuracy": 1.0
+          }
+        }
+      },
+      "part_c_composite": {
+        "metadata_score": 20,
+        "ranking_score": 71.91059626196146,
+        "avg_ndcg_l1_before": 0.6184875534100902,
+        "avg_ndcg_l2_after": 0.6532005840189345,
+        "avg_ndcg_shift": 0.03471303060884434,
+        "avg_ndcg_text": "0.618  →  0.653",
+        "avg_l1_accuracy": 0.958807950159486,
+        "composite_score": 91.91059626196146,
+        "verdict": "EXCEEDS STANDARD",
+        "pain_category": "Spell Pain - Phonetic",
+        "coaching_notes": "",
+        "qc_outcome": "Correct",
+        "type_of_error": "",
+        "error_score": "1"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+body {
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+.demo {
+  min-height: 100vh;
+  padding: 24px 24px 48px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #1f2328;
+}
+.demo-dark {
+  background: #010409;
+  color: #e6edf3;
+}
+.demo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.demo section {
+  margin-top: 28px;
+}
+.demo h2 {
+  font-size: 16px;
+}
+.demo-input {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #d0d7de;
+  background: inherit;
+  color: inherit;
+  box-sizing: border-box;
+}
+.demo-error {
+  color: #cf222e;
+}
