@@ -56,15 +56,15 @@ function Page({ data, config }: { data: unknown; config: LayoutConfig }) {
 
 Paths don't include array indexes, so a single entry covers every item in an array:
 
-| Path                 | Meaning                                  |
-| -------------------- | ---------------------------------------- |
-| `$`                  | the root value                           |
-| `$.users`            | the `users` key                          |
-| `$.users[]`          | each item of `users`                     |
-| `$.users[].email`    | the `email` key of each item of `users`  |
-| `$["first name"]`    | keys that aren't plain identifiers       |
-| `$.queries.*`        | each value of the collection `queries`   |
-| `$.queries.*.score`  | the `score` key of each value of `queries` |
+| Path                | Meaning                                    |
+| ------------------- | ------------------------------------------ |
+| `$`                 | the root value                             |
+| `$.users`           | the `users` key                            |
+| `$.users[]`         | each item of `users`                       |
+| `$.users[].email`   | the `email` key of each item of `users`    |
+| `$["first name"]`   | keys that aren't plain identifiers         |
+| `$.queries.*`       | each value of the collection `queries`     |
+| `$.queries.*.score` | the `score` key of each value of `queries` |
 
 A field with no entry uses `auto` and its raw key as the label.
 
@@ -76,23 +76,23 @@ An object is detected as a collection when all of its values are objects with si
 
 ### Formats
 
-| Format   | Applies to | Renders as                                                         |
-| -------- | ---------- | ------------------------------------------------------------------ |
-| `auto`   | any        | array of objects → table, other arrays → list, collection of flat objects → matrix, other collections → accordion, other objects → card, else text |
-| `table`  | array      | one row per item, one column per key (a hidden item field also hides its column) |
-| `table`  | object     | a two-column key / value table                                     |
-| `matrix` | object of objects | one row per key, one column per inner key, e.g. `{ "Store B": { "ndcg": 0.2 }, "Store C": { "ndcg": 0.1 } }`. Configure a whole column with a `*` entry (e.g. `$.sites.*.ndcg`). Without one, a column's label and visibility come from the first row that configures it |
-| `accordion` | object / array | one collapsible section per entry, closed by default; a section's content is only rendered once it's opened. With more than 5 entries, a search box filters sections by title and visible content (hidden fields aren't searched; every word must match) |
-| `card`   | object     | a card of label / value pairs                                      |
-| `card`   | array      | a grid of cards, one per item                                      |
-| `list`   | array / object | a bulleted list                                                |
-| `text`   | primitive  | plain text                                                         |
-| `badge`  | primitive  | a pill (statuses, tags, enums)                                     |
-| `link`   | string     | a hyperlink (only `http(s):`, `mailto:`, `tel:` and relative URLs) |
-| `image`  | string     | an `<img>` (only `http(s):`, `data:image/` and relative URLs)      |
-| `date`   | string / number | a localized date-time                                         |
-| `json`   | any        | pretty-printed raw JSON                                            |
-| `hidden` | any        | not rendered                                                       |
+| Format      | Applies to        | Renders as                                                                                                                                                                                                                                                               |
+| ----------- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `auto`      | any               | array of objects → table, other arrays → list, collection of flat objects → matrix, other collections → accordion, other objects → card, else text                                                                                                                       |
+| `table`     | array             | one row per item, one column per key (a hidden item field also hides its column)                                                                                                                                                                                         |
+| `table`     | object            | a two-column key / value table                                                                                                                                                                                                                                           |
+| `matrix`    | object of objects | one row per key, one column per inner key, e.g. `{ "Store B": { "ndcg": 0.2 }, "Store C": { "ndcg": 0.1 } }`. Configure a whole column with a `*` entry (e.g. `$.sites.*.ndcg`). Without one, a column's label and visibility come from the first row that configures it |
+| `accordion` | object / array    | one collapsible section per entry, closed by default; a section's content is only rendered once it's opened. With more than 5 entries, a search box filters sections by title and visible content (hidden fields aren't searched; every word must match)                 |
+| `card`      | object            | a card of label / value pairs                                                                                                                                                                                                                                            |
+| `card`      | array             | a grid of cards, one per item                                                                                                                                                                                                                                            |
+| `list`      | array / object    | a bulleted list                                                                                                                                                                                                                                                          |
+| `text`      | primitive         | plain text                                                                                                                                                                                                                                                               |
+| `badge`     | primitive         | a pill (statuses, tags, enums)                                                                                                                                                                                                                                           |
+| `link`      | string            | a hyperlink (only `http(s):`, `mailto:`, `tel:` and relative URLs)                                                                                                                                                                                                       |
+| `image`     | string            | an `<img>` (only `http(s):`, `data:image/` and relative URLs)                                                                                                                                                                                                            |
+| `date`      | string / number   | a localized date-time                                                                                                                                                                                                                                                    |
+| `json`      | any               | pretty-printed raw JSON                                                                                                                                                                                                                                                  |
+| `hidden`    | any               | not rendered                                                                                                                                                                                                                                                             |
 
 If a format doesn't fit the value it's applied to, for example `table` on a string, the viewer falls back to the `auto` format instead of failing. The configurator only offers formats that suit each field's type. When a parent field is set to `hidden` or `json`, the settings on its children no longer have any effect, so the configurator greys those rows out.
 
@@ -100,27 +100,27 @@ If a format doesn't fit the value it's applied to, for example `table` on a stri
 
 ### `<JsonLayoutConfigurator />`
 
-| Prop             | Type                             | Default   | Description                                        |
-| ---------------- | -------------------------------- | --------- | -------------------------------------------------- |
-| `data`           | `unknown`                        | —         | Sample JSON whose fields are listed                |
-| `value`          | `LayoutConfig`                   | —         | Controlled config (use together with `onChange`)   |
-| `defaultValue`   | `LayoutConfig`                   | empty     | Starting config when uncontrolled                  |
-| `onChange`       | `(config: LayoutConfig) => void` | —         | Called on every change                             |
-| `showPreview`    | `boolean`                        | `true`    | Show a live `JsonLayoutViewer` beside the field list |
-| `showConfigJson` | `boolean`                        | `false`   | Show the config JSON and a "Copy config" button    |
-| `theme`          | `'light' \| 'dark'`              | `'light'` |                                                    |
-| `className`, `id`| `string`                         | —         |                                                    |
+| Prop              | Type                             | Default   | Description                                          |
+| ----------------- | -------------------------------- | --------- | ---------------------------------------------------- |
+| `data`            | `unknown`                        | —         | Sample JSON whose fields are listed                  |
+| `value`           | `LayoutConfig`                   | —         | Controlled config (use together with `onChange`)     |
+| `defaultValue`    | `LayoutConfig`                   | empty     | Starting config when uncontrolled                    |
+| `onChange`        | `(config: LayoutConfig) => void` | —         | Called on every change                               |
+| `showPreview`     | `boolean`                        | `true`    | Show a live `JsonLayoutViewer` beside the field list |
+| `showConfigJson`  | `boolean`                        | `false`   | Show the config JSON and a "Copy config" button      |
+| `theme`           | `'light' \| 'dark'`              | `'light'` |                                                      |
+| `className`, `id` | `string`                         | —         |                                                      |
 
 ### `<JsonLayoutViewer />`
 
-| Prop             | Type                | Default   | Description                                        |
-| ---------------- | ------------------- | --------- | -------------------------------------------------- |
-| `data`           | `unknown`           | —         | JSON to render                                     |
-| `config`         | `LayoutConfig`      | all auto  | Display configuration                              |
-| `title`          | `string`            | `config.fields.$.label` | Heading above the content            |
-| `theme`          | `'light' \| 'dark'` | `'light'` |                                                    |
-| `pageSize`       | `number`            | `25`      | Entries shown at first for long arrays and collections; a "Show more" button reveals the next batch. `0` shows everything |
-| `className`, `id`| `string`            | —         |                                                    |
+| Prop              | Type                | Default                 | Description                                                                                                               |
+| ----------------- | ------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `data`            | `unknown`           | —                       | JSON to render                                                                                                            |
+| `config`          | `LayoutConfig`      | all auto                | Display configuration                                                                                                     |
+| `title`           | `string`            | `config.fields.$.label` | Heading above the content                                                                                                 |
+| `theme`           | `'light' \| 'dark'` | `'light'`               |                                                                                                                           |
+| `pageSize`        | `number`            | `25`                    | Entries shown at first for long arrays and collections; a "Show more" button reveals the next batch. `0` shows everything |
+| `className`, `id` | `string`            | —                       |                                                                                                                           |
 
 ### Helpers
 
@@ -149,4 +149,5 @@ npm run build      # dist/ (ESM + CJS + .d.ts)
 ## License
 
 MIT
+
 # json-viewer-kit
