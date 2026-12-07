@@ -272,6 +272,59 @@ describe('collections and wildcard paths', () => {
     expect(screen.queryByText('shoes')).toBeNull();
   });
 
+  it('offers a PDF download for each opened accordion section', async () => {
+    const user = userEvent.setup();
+    // jsdom has no print dialog and reports that through console.error.
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    render(<JsonLayoutViewer data={report} />);
+    expect(screen.queryByRole('button', { name: /as PDF/ })).toBeNull();
+
+    await user.click(screen.getByText('101'));
+    await user.click(screen.getByRole('button', { name: 'Download 101 as PDF' }));
+    const iframe = document.body.querySelector('iframe');
+    expect(iframe?.contentDocument?.title).toBe('101');
+    expect(iframe?.contentDocument?.body.textContent).toContain('shoes');
+    expect(iframe?.contentDocument?.querySelector('.jl-pdf-actions')).toBeNull();
+    iframe?.remove();
+    consoleError.mockRestore();
+  });
+
+  it('puts the key above nested tables and cards, and beside plain values', () => {
+    const data = { name: 'Ann', rows: [{ a: 1 }, { a: 2 }], meta: { b: 'x' } };
+    const { container } = render(
+      <JsonLayoutViewer data={data} config={createLayoutConfig({ $: { format: 'table' } })} />,
+    );
+    const headings = Array.from(container.querySelectorAll('.jl-block-key')).map(
+      (h) => h.textContent,
+    );
+    expect(headings).toEqual(['rows', 'meta']);
+    expect(screen.getByRole('rowheader', { name: 'name' })).toBeInTheDocument();
+  });
+
+  it('splits a column of flat objects into sub-columns under one heading', () => {
+    const rows = [
+      { position: 1, 'Store A': { L1: 0, L2: 5 } },
+      { position: 2, 'Store A': { L1: 3, L2: 4 } },
+    ];
+    const { container } = render(<JsonLayoutViewer data={rows} />);
+    const group = screen.getByRole('columnheader', { name: 'Store A' });
+    expect(group).toHaveAttribute('colspan', '2');
+    expect(screen.getByRole('columnheader', { name: 'L1' })).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'L2' })).toBeInTheDocument();
+    const firstRow = Array.from(container.querySelectorAll('tbody tr')[0].children).map(
+      (td) => td.textContent,
+    );
+    expect(firstRow).toEqual(['1', '0', '5']);
+  });
+
+  it('rounds decimal numbers to 2 digits and keeps the full value in the tooltip', () => {
+    render(<JsonLayoutViewer data={{ a: 0.3225666153448657, b: 1.5, c: 3, d: -0.001 }} />);
+    expect(screen.getByText('0.32')).toHaveAttribute('title', '0.3225666153448657');
+    expect(screen.getByText('1.5')).not.toHaveAttribute('title');
+    expect(screen.getByText('3')).not.toHaveAttribute('title');
+    expect(screen.getByText('0')).toHaveAttribute('title', '-0.001');
+  });
+
   it('pages long lists with a "Show more" button', async () => {
     const user = userEvent.setup();
     const items = Array.from({ length: 7 }, (_, i) => `item-${i}`);

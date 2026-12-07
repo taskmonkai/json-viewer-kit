@@ -76,6 +76,13 @@ export const CSS = `
   font-weight: 600;
   font-size: 13px;
 }
+.jl-card-field-block dt,
+.jl-card-field-block dd {
+  grid-column: 1 / -1;
+}
+.jl-card-field-block dd {
+  margin-top: -2px;
+}
 .jl-card-field dd {
   margin: 0;
   min-width: 0;
@@ -116,6 +123,18 @@ export const CSS = `
   width: 1%;
   white-space: nowrap;
 }
+.jl-block-key {
+  color: var(--jl-muted);
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.jl-grouped-table thead th {
+  border: 1px solid var(--jl-border);
+}
+.jl-grouped-table thead th[scope='colgroup'] {
+  text-align: center;
+}
 .jl-matrix-table thead td {
   border: none;
 }
@@ -147,6 +166,11 @@ export const CSS = `
 }
 .jl-section-body {
   padding: 10px 12px;
+}
+.jl-pdf-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
 }
 .jl-btn.jl-more {
   margin-top: 8px;

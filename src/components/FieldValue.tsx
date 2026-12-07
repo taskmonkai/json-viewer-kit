@@ -1,8 +1,9 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import type { DisplayFormat, LayoutConfig } from '../types';
 import { getFieldConfig } from '../utils/config';
 import { isPlainObject, resolveFormat } from '../utils/format';
 import { childPath, itemPath } from '../utils/path';
+import { downloadElementAsPdf } from '../utils/pdf';
 
 /** Stops runaway recursion on cyclic or absurdly deep data. */
 const MAX_RENDER_DEPTH = 64;
@@ -112,6 +113,23 @@ export function fieldLabel(config: LayoutConfig, path: string, key: string): str
   return getFieldConfig(config, path).label || key;
 }
 
+const BLOCK_FORMATS = new Set<DisplayFormat>([
+  'table',
+  'matrix',
+  'accordion',
+  'card',
+  'list',
+  'json',
+]);
+
+/** Whether `value` renders as a block (table, card, ...), so its key goes above it, not beside it. */
+function isBlock(value: unknown, path: string, config: LayoutConfig): boolean {
+  const nonEmpty = Array.isArray(value)
+    ? value.length > 0
+    : isPlainObject(value) && Object.keys(value).length > 0;
+  return nonEmpty && BLOCK_FORMATS.has(resolveFormat(getFieldConfig(config, path).format, value));
+}
+
 function isHidden(config: LayoutConfig, path: string): boolean {
   return getFieldConfig(config, path).format === 'hidden';
 }
@@ -183,33 +201,79 @@ function ArrayTable({ items, path, ctx }: { items: unknown[]; path: string; ctx:
       }
     }
   }
-  const visibleColumns = columns.filter((c) => !isHidden(ctx.config, childPath(itemP, c)));
+  const visibleColumns = columns
+    .filter((c) => !isHidden(ctx.config, childPath(itemP, c)))
+    .map((c) => {
+      const path = childPath(itemP, c);
+      return { key: c, path, subKeys: subColumns(items, c, path, ctx.config) };
+    });
+  const grouped = visibleColumns.some((c) => c.subKeys);
+  const valueLabel = fieldLabel(ctx.config, itemP, 'Value');
 
   return (
     <div className="jl-table-scroll">
-      <table className="jl-table">
+      <table className={grouped ? 'jl-table jl-grouped-table' : 'jl-table'}>
         <thead>
           <tr>
-            {visibleColumns.map((c) => (
-              <th key={c} scope="col">
-                {fieldLabel(ctx.config, childPath(itemP, c), c)}
+            {visibleColumns.map((c) =>
+              c.subKeys ? (
+                <th key={c.key} scope="colgroup" colSpan={c.subKeys.length}>
+                  {fieldLabel(ctx.config, c.path, c.key)}
+                </th>
+              ) : (
+                <th key={c.key} scope="col" rowSpan={grouped ? 2 : undefined}>
+                  {fieldLabel(ctx.config, c.path, c.key)}
+                </th>
+              ),
+            )}
+            {hasValueColumn && (
+              <th scope="col" rowSpan={grouped ? 2 : undefined}>
+                {valueLabel}
               </th>
-            ))}
-            {hasValueColumn && <th scope="col">{fieldLabel(ctx.config, itemP, 'Value')}</th>}
+            )}
           </tr>
+          {grouped && (
+            <tr>
+              {visibleColumns.flatMap((c) =>
+                (c.subKeys ?? []).map((sub) => (
+                  <th key={`${c.key}.${sub}`} scope="col">
+                    {fieldLabel(ctx.config, childPath(c.path, sub), sub)}
+                  </th>
+                )),
+              )}
+            </tr>
+          )}
         </thead>
         <tbody>
           {items.slice(0, limit).map((item, i) => {
             const obj = isPlainObject(item) ? item : null;
             return (
               <tr key={i}>
-                {visibleColumns.map((c) => (
-                  <td key={c}>
-                    {obj && c in obj ? (
-                      <Child value={obj[c]} path={childPath(itemP, c)} ctx={ctx} inline />
-                    ) : null}
-                  </td>
-                ))}
+                {visibleColumns.map((c) => {
+                  if (c.subKeys) {
+                    const cell = obj ? obj[c.key] : null;
+                    const inner = isPlainObject(cell) ? cell : null;
+                    return c.subKeys.map((sub) => (
+                      <td key={`${c.key}.${sub}`}>
+                        {inner && sub in inner ? (
+                          <Child
+                            value={inner[sub]}
+                            path={childPath(c.path, sub)}
+                            ctx={ctx}
+                            inline
+                          />
+                        ) : null}
+                      </td>
+                    ));
+                  }
+                  return (
+                    <td key={c.key}>
+                      {obj && c.key in obj ? (
+                        <Child value={obj[c.key]} path={c.path} ctx={ctx} inline />
+                      ) : null}
+                    </td>
+                  );
+                })}
                 {hasValueColumn && (
                   <td>{obj ? null : <Child value={item} path={itemP} ctx={ctx} inline />}</td>
                 )}
@@ -223,6 +287,37 @@ function ArrayTable({ items, path, ctx }: { items: unknown[]; path: string; ctx:
   );
 }
 
+/**
+ * Sub-columns for column `key` of an array table, or null when it is not split. A column with no
+ * format of its own is split when every row's value is a flat object (or absent / null), so
+ * `{"L1": 0, "L2": 1}` shows as an "L1" and an "L2" column under one heading.
+ */
+function subColumns(
+  items: unknown[],
+  key: string,
+  path: string,
+  config: LayoutConfig,
+): string[] | null {
+  if ((getFieldConfig(config, path).format ?? 'auto') !== 'auto') return null;
+  const subKeys: string[] = [];
+  const seen = new Set<string>();
+  for (const item of items) {
+    if (!isPlainObject(item)) continue;
+    const v = item[key];
+    if (v === null || v === undefined) continue;
+    if (!isPlainObject(v)) return null;
+    for (const [k, inner] of Object.entries(v)) {
+      if (Array.isArray(inner) || isPlainObject(inner)) return null;
+      if (!seen.has(k)) {
+        seen.add(k);
+        subKeys.push(k);
+      }
+    }
+  }
+  const visible = subKeys.filter((k) => !isHidden(config, childPath(path, k)));
+  return visible.length > 0 ? visible : null;
+}
+
 function ObjectTable({ obj, path, ctx }: { obj: Record<string, unknown>; path: string; ctx: Ctx }) {
   const entries = visibleEntries(obj, path, ctx.config);
   const { limit, more } = usePage(entries.length, ctx.pageSize);
@@ -231,14 +326,23 @@ function ObjectTable({ obj, path, ctx }: { obj: Record<string, unknown>; path: s
     <div className="jl-table-scroll">
       <table className="jl-table jl-kv-table">
         <tbody>
-          {entries.slice(0, limit).map(([k, p]) => (
-            <tr key={k}>
-              <th scope="row">{fieldLabel(ctx.config, p, k)}</th>
-              <td>
-                <Child value={obj[k]} path={p} ctx={ctx} />
-              </td>
-            </tr>
-          ))}
+          {entries.slice(0, limit).map(([k, p]) =>
+            isBlock(obj[k], p, ctx.config) ? (
+              <tr key={k}>
+                <td colSpan={2} className="jl-block-cell">
+                  <div className="jl-block-key">{fieldLabel(ctx.config, p, k)}</div>
+                  <Child value={obj[k]} path={p} ctx={ctx} />
+                </td>
+              </tr>
+            ) : (
+              <tr key={k}>
+                <th scope="row">{fieldLabel(ctx.config, p, k)}</th>
+                <td>
+                  <Child value={obj[k]} path={p} ctx={ctx} />
+                </td>
+              </tr>
+            ),
+          )}
         </tbody>
       </table>
       {more}
@@ -465,6 +569,7 @@ function searchableText(value: unknown, path: string, config: LayoutConfig, dept
 
 function Section({ entry, ctx }: { entry: SectionEntry; ctx: Ctx }) {
   const [open, setOpen] = useState(false);
+  const contentRef = useRef<HTMLDivElement>(null);
   return (
     <details className="jl-section" open={open}>
       <summary
@@ -477,7 +582,21 @@ function Section({ entry, ctx }: { entry: SectionEntry; ctx: Ctx }) {
       </summary>
       {open && (
         <div className="jl-section-body">
-          <Child value={entry.value} path={entry.path} ctx={ctx} />
+          <div ref={contentRef}>
+            <Child value={entry.value} path={entry.path} ctx={ctx} />
+          </div>
+          <div className="jl-pdf-actions">
+            <button
+              type="button"
+              className="jl-btn"
+              aria-label={`Download ${entry.label} as PDF`}
+              onClick={() =>
+                contentRef.current && downloadElementAsPdf(contentRef.current, entry.label)
+              }
+            >
+              Download PDF
+            </button>
+          </div>
         </div>
       )}
     </details>
@@ -490,7 +609,12 @@ function CardBody({ obj, path, ctx }: { obj: Record<string, unknown>; path: stri
   return (
     <dl className="jl-card-fields">
       {entries.map(([k, p]) => (
-        <div key={k} className="jl-card-field">
+        <div
+          key={k}
+          className={
+            isBlock(obj[k], p, ctx.config) ? 'jl-card-field jl-card-field-block' : 'jl-card-field'
+          }
+        >
           <dt>{fieldLabel(ctx.config, p, k)}</dt>
           <dd>
             <Child value={obj[k]} path={p} ctx={ctx} />
@@ -569,6 +693,15 @@ function ObjectList({ obj, path, ctx }: { obj: Record<string, unknown>; path: st
   );
 }
 
+/** Numbers show at most 2 decimal digits (0.3225666 → 0.32, 1.5 → 1.5, 3 → 3); other values as is. */
+export function formatNumber(value: unknown): string {
+  if (typeof value !== 'number' || Number.isInteger(value) || !Number.isFinite(value)) {
+    return String(value);
+  }
+  const rounded = Math.round(value * 100) / 100;
+  return String(Object.is(rounded, -0) ? 0 : rounded);
+}
+
 const SAFE_URL = /^(https?:|mailto:|tel:|\/|\.{0,2}\/|#)/i;
 const SAFE_IMAGE_URL = /^(https?:|data:image\/|\/|\.{0,2}\/)/i;
 
@@ -586,10 +719,16 @@ function Primitive({
 }): JSX.Element {
   if (value === null || value === undefined) return <span className="jl-null">—</span>;
   const text = String(value);
+  const rounded = formatNumber(value);
+  const full = rounded !== text ? text : undefined;
 
   switch (format) {
     case 'badge':
-      return <span className="jl-badge">{text}</span>;
+      return (
+        <span className="jl-badge" title={full}>
+          {rounded}
+        </span>
+      );
     case 'link':
       return typeof value === 'string' && SAFE_URL.test(value.trim()) ? (
         <a className="jl-link" href={value.trim()} target="_blank" rel="noopener noreferrer">
@@ -615,6 +754,10 @@ function Primitive({
       );
     }
     default:
-      return <span className={`jl-text jl-${typeof value}`}>{text}</span>;
+      return (
+        <span className={`jl-text jl-${typeof value}`} title={full}>
+          {rounded}
+        </span>
+      );
   }
 }
